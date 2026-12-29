@@ -1,0 +1,1068 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta name="description" content="St. Philopater Hands - Hope, Shelter and Education for All.">
+
+  <title>St. Philopater Hands</title>
+
+  <style>
+    :root {
+      --sky: #8ecae6;
+      --sky-dark: #219ebc;
+      --sky-light: #edf8fc;
+      --red: #b32636;
+      --red-dark: #851d2a;
+      --ink: #183247;
+      --muted: #607789;
+      --white: #ffffff;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 90px;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--ink);
+      line-height: 1.65;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .container {
+      width: min(1120px, 90%);
+      margin: auto;
+    }
+
+    /* TOP COLOUR STRIP */
+
+    .topline {
+      height: 5px;
+      background: linear-gradient(
+        90deg,
+        var(--sky) 62%,
+        var(--red) 62%
+      );
+    }
+
+    /* NAVIGATION */
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(255,255,255,0.96);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid #dceaf0;
+    }
+
+    .nav-wrap {
+      min-height: 78px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-mark {
+      width: 46px;
+      height: 46px;
+      display: grid;
+      place-items: center;
+      border-radius: 14px;
+      background: var(--sky);
+      color: white;
+      font-weight: bold;
+      font-size: 15px;
+    }
+
+    .brand-name {
+      font-weight: 800;
+      display: block;
+      line-height: 1.2;
+    }
+
+    .brand-tag {
+      display: block;
+      font-size: 10px;
+      letter-spacing: 2px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 23px;
+    }
+
+    nav a {
+      font-size: 14px;
+      font-weight: 600;
+      transition: color .2s;
+    }
+
+    nav a:hover,
+    nav a.active {
+      color: var(--red);
+    }
+
+    .nav-cta,
+    .btn {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      padding: 12px 22px;
+      border-radius: 30px;
+      font-weight: bold;
+      transition: .2s;
+    }
+
+    .nav-cta,
+    .btn-red {
+      background: var(--red);
+      color: white;
+    }
+
+    .btn-blue {
+      background: var(--sky);
+      color: var(--ink);
+    }
+
+    .btn:hover,
+    .nav-cta:hover {
+      transform: translateY(-3px);
+    }
+
+    .menu-toggle {
+      display: none;
+      background: white;
+      border: 1px solid #dceaf0;
+      border-radius: 10px;
+      padding: 9px 13px;
+      font-size: 20px;
+    }
+
+    /* HERO */
+
+    .hero {
+      padding: 90px 0;
+      background: linear-gradient(
+        135deg,
+        #f4fbfe,
+        #e8f6fb,
+        #ffffff
+      );
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      align-items: center;
+      gap: 50px;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      padding: 7px 15px;
+      border-radius: 30px;
+      background: white;
+      color: var(--red);
+      font-size: 12px;
+      font-weight: bold;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      font-size: clamp(45px, 6vw, 78px);
+      line-height: 1.05;
+      letter-spacing: -3px;
+      margin: 22px 0;
+    }
+
+    h1 span {
+      color: var(--red);
+    }
+
+    .hero-copy {
+      color: var(--muted);
+      font-size: 18px;
+      max-width: 570px;
+      margin-bottom: 30px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .hero-art {
+      min-height: 380px;
+      border-radius: 30px;
+      background: linear-gradient(
+        145deg,
+        #b7e1f1,
+        #70bedb
+      );
+      display: grid;
+      place-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hands {
+      width: 190px;
+      height: 190px;
+      background: white;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 80px;
+      color: var(--red);
+      position: relative;
+      z-index: 1;
+    }
+
+    .art-note {
+      position: absolute;
+      background: white;
+      padding: 14px 18px;
+      border-radius: 15px;
+      font-size: 13px;
+      font-weight: bold;
+    }
+
+    .art-note strong {
+      display: block;
+      color: var(--red);
+      font-size: 17px;
+    }
+
+    .note-one {
+      top: 30px;
+      left: 20px;
+    }
+
+    .note-two {
+      bottom: 30px;
+      right: 20px;
+    }
+
+    /* GENERAL SECTIONS */
+
+    section {
+      padding: 85px 0;
+    }
+
+    .section-head {
+      text-align: center;
+      max-width: 700px;
+      margin: 0 auto 45px;
+    }
+
+    .kicker {
+      color: var(--red);
+      font-size: 12px;
+      font-weight: bold;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+    }
+
+    h2 {
+      font-size: clamp(30px, 4vw, 48px);
+      line-height: 1.15;
+      margin: 12px 0;
+      letter-spacing: -1.5px;
+    }
+
+    .section-head p {
+      color: var(--muted);
+    }
+
+    /* ABOUT */
+
+    .mission-band {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 35px;
+      align-items: center;
+    }
+
+    .mission-quote {
+      background: var(--sky-light);
+      border-left: 5px solid var(--sky-dark);
+      padding: 35px;
+      border-radius: 20px;
+      font-size: 23px;
+      font-weight: bold;
+    }
+
+    .mission-quote span {
+      display: block;
+      color: var(--red);
+      font-size: 12px;
+      margin-top: 20px;
+      text-transform: uppercase;
+    }
+
+    .mission-text p {
+      color: var(--muted);
+      margin-bottom: 15px;
+    }
+
+    /* PROGRAMS */
+
+    .programs {
+      background: #f6fbfd;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    .card {
+      background: white;
+      border: 1px solid #dceaf0;
+      border-radius: 20px;
+      padding: 25px;
+      transition: .25s;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 35px rgba(24,50,71,.10);
+    }
+
+    .icon {
+      width: 48px;
+      height: 48px;
+      display: grid;
+      place-items: center;
+      background: var(--sky-light);
+      color: var(--sky-dark);
+      border-radius: 14px;
+      font-size: 24px;
+      margin-bottom: 18px;
+    }
+
+    .card:nth-child(even) .icon {
+      color: var(--red);
+      background: #fff1f2;
+    }
+
+    .card h3 {
+      margin-bottom: 12px;
+      font-size: 18px;
+    }
+
+    .card p,
+    .card ul {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .card ul {
+      padding-left: 18px;
+      margin-top: 12px;
+    }
+
+    /* COMMUNITIES */
+
+    .reach-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .reach-card {
+      padding: 28px;
+      border-radius: 20px;
+      background: linear-gradient(
+        145deg,
+        #f1f9fc,
+        white
+      );
+      border: 1px solid #dceaf0;
+    }
+
+    .number {
+      color: var(--red);
+      font-size: 12px;
+      font-weight: bold;
+    }
+
+    .reach-card h3 {
+      margin: 12px 0;
+    }
+
+    .reach-card p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    /* OUR APPROACH */
+
+    .how {
+      background: var(--ink);
+      color: white;
+    }
+
+    .how .section-head p {
+      color: #b9cbd6;
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 25px;
+    }
+
+    .step {
+      border-top: 2px solid var(--sky);
+      padding-top: 25px;
+    }
+
+    .step b {
+      color: var(--sky);
+      font-size: 12px;
+      letter-spacing: 1px;
+    }
+
+    .step h3 {
+      margin: 12px 0;
+    }
+
+    .step p {
+      color: #b9cbd6;
+      font-size: 14px;
+    }
+
+    /* CONTACT */
+
+    .cta {
+      background: linear-gradient(
+        110deg,
+        var(--sky),
+        #c7e9f5,
+        #f7fcfe
+      );
+    }
+
+    .cta-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 30px;
+    }
+
+    .cta h2 {
+      max-width: 650px;
+    }
+
+    .cta p {
+      color: #496679;
+    }
+
+    /* FOOTER */
+
+    footer {
+      background: #102838;
+      color: white;
+      padding: 40px 0;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+
+    footer p {
+      color: #a9bfcc;
+      font-size: 13px;
+      margin-top: 8px;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      font-size: 13px;
+    }
+
+    /* MOBILE */
+
+    @media (max-width: 900px) {
+      .cards {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      nav {
+        gap: 12px;
+      }
+    }
+
+    @media (max-width: 700px) {
+      .menu-toggle {
+        display: block;
+      }
+
+      nav {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+        padding-bottom: 15px;
+      }
+
+      nav.open {
+        display: flex;
+      }
+
+      nav a {
+        padding: 12px 0;
+        border-top: 1px solid #dceaf0;
+      }
+
+      .nav-wrap {
+        flex-wrap: wrap;
+        padding: 12px 0;
+      }
+
+      .hero-grid,
+      .mission-band,
+      .reach-grid,
+      .steps {
+        grid-template-columns: 1fr;
+      }
+
+      .cards {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding: 60px 0;
+      }
+
+      .hero-art {
+        min-height: 300px;
+      }
+
+      section {
+        padding: 60px 0;
+      }
+
+      .cta-inner,
+      .footer-inner {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="topline"></div>
+
+<!-- NAVIGATION -->
+
+<header>
+  <div class="container nav-wrap">
+
+    <a class="brand" href="#home">
+      <span class="brand-mark">SPH</span>
+
+      <span>
+        <span class="brand-name">St. Philopater Hands</span>
+        <span class="brand-tag">Hope • Shelter • Education</span>
+      </span>
+    </a>
+
+    <button class="menu-toggle"
+      aria-label="Toggle navigation"
+      aria-expanded="false">
+      ☰
+    </button>
+
+    <nav>
+      <a href="#about">About</a>
+      <a href="#programs">Our Work</a>
+      <a href="#reach">Who We Serve</a>
+      <a href="#impact">Our Approach</a>
+      <a class="nav-cta" href="#get-involved">Get Involved →</a>
+    </nav>
+
+  </div>
+</header>
+
+<main>
+
+  <!-- HOME -->
+
+  <section class="hero" id="home">
+    <div class="container hero-grid">
+
+      <div>
+        <span class="eyebrow">Compassion in Action</span>
+
+        <h1>
+          Many Hands.<br>
+          <span>One Hope.</span>
+        </h1>
+
+        <p class="hero-copy">
+          St. Philopater Hands works to bring practical support,
+          dignity, and opportunity to vulnerable individuals
+          and families in Canada, Egypt, and across Africa.
+        </p>
+
+        <div class="hero-actions">
+          <a class="btn btn-red" href="#programs">
+            Discover Our Work →
+          </a>
+
+          <a class="btn btn-blue" href="#get-involved">
+            How to Help
+          </a>
+        </div>
+      </div>
+
+      <div class="hero-art">
+
+        <div class="art-note note-one">
+          <strong>Care</strong>
+          For Every Neighbour
+        </div>
+
+        <div class="hands">♡</div>
+
+        <div class="art-note note-two">
+          <strong>Hope</strong>
+          For Every Tomorrow
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+
+  <section id="about">
+    <div class="container">
+
+      <div class="section-head">
+        <span class="kicker">Who We Are</span>
+        <h2>Hope, Shelter, and Education for All.</h2>
+        <p>Rooted in service, dignity, and community care.</p>
+      </div>
+
+      <div class="mission-band">
+
+        <div class="mission-quote">
+          “We believe every person deserves the support
+          and opportunity to build a safer, healthier,
+          and more hopeful future.”
+
+          <span>Our Guiding Belief</span>
+        </div>
+
+        <div class="mission-text">
+
+          <p>
+            St. Philopater Hands (SPH) is a charitable
+            initiative focused on supporting vulnerable
+            individuals and families through essential
+            daily-life assistance, housing support,
+            healthcare services, and educational opportunities.
+          </p>
+
+          <p>
+            Our work is built around compassion, practical help,
+            accountability, and long-term empowerment.
+            We aim to collaborate with volunteers and trusted
+            community partners to deliver meaningful support
+            where it is needed.
+          </p>
+
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- PROGRAMS -->
+
+  <section class="programs" id="programs">
+    <div class="container">
+
+      <div class="section-head">
+        <span class="kicker">What We Do</span>
+        <h2>Support That Meets Real Needs.</h2>
+        <p>
+          Our programs respond to immediate hardship while
+          helping people move toward greater stability
+          and opportunity.
+        </p>
+      </div>
+
+      <div class="cards">
+
+        <article class="card">
+          <div class="icon">♡</div>
+
+          <h3>International Family Aid</h3>
+
+          <p>
+            Support for families experiencing poverty
+            in Egypt and across Africa.
+          </p>
+
+          <ul>
+            <li>Food and clothing</li>
+            <li>Hygiene kits</li>
+            <li>Emergency supplies</li>
+            <li>Local partnerships</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <div class="icon">⌂</div>
+
+          <h3>Housing & Homelessness</h3>
+
+          <p>
+            Practical assistance for people facing
+            housing insecurity in Canada.
+          </p>
+
+          <ul>
+            <li>Shelter referrals</li>
+            <li>Outreach</li>
+            <li>Transportation assistance</li>
+            <li>Minor home repairs</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <div class="icon">✦</div>
+
+          <h3>Education Access</h3>
+
+          <p>
+            Helping students in Canada overcome
+            financial barriers to further education.
+          </p>
+
+          <ul>
+            <li>Scholarships</li>
+            <li>Application support</li>
+            <li>Tutoring and mentorship</li>
+            <li>School supplies and technology</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <div class="icon">＋</div>
+
+          <h3>Medical & Community Care</h3>
+
+          <p>
+            Health support and inclusive community activities,
+            with an initial focus on Newfoundland and Labrador.
+          </p>
+
+          <ul>
+            <li>Medical consultations</li>
+            <li>Preventive care</li>
+            <li>Health education</li>
+            <li>Community activities</li>
+          </ul>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- WHO WE SERVE -->
+
+  <section id="reach">
+    <div class="container">
+
+      <div class="section-head">
+        <span class="kicker">Where We Serve</span>
+        <h2>Local Care. Wider Compassion.</h2>
+        <p>
+          Our charitable support focuses on communities
+          in Canada, Egypt, and Africa.
+        </p>
+      </div>
+
+      <div class="reach-grid">
+
+        <article class="reach-card">
+          <span class="number">01 / CANADA</span>
+
+          <h3>Newfoundland & Labrador, and Beyond</h3>
+
+          <p>
+            Housing support, homelessness outreach,
+            education assistance, healthcare initiatives,
+            and community activities.
+          </p>
+        </article>
+
+        <article class="reach-card">
+          <span class="number">02 / EGYPT</span>
+
+          <h3>Families in Need</h3>
+
+          <p>
+            Essential supplies and practical assistance
+            for families facing poverty and difficult
+            living conditions.
+          </p>
+        </article>
+
+        <article class="reach-card">
+          <span class="number">03 / AFRICA</span>
+
+          <h3>Community-Based Aid</h3>
+
+          <p>
+            Food, clothing, hygiene kits, and emergency
+            supplies coordinated to reach underserved
+            families and communities.
+          </p>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- OUR APPROACH -->
+
+  <section class="how" id="impact">
+    <div class="container">
+
+      <div class="section-head">
+        <span class="kicker">How We Work</span>
+
+        <h2>Thoughtful Help. Measurable Progress.</h2>
+
+        <p>
+          We aim to build trusted partnerships, deliver
+          consistent support, and learn from the communities
+          we serve.
+        </p>
+      </div>
+
+      <div class="steps">
+
+        <article class="step">
+          <b>01 — Listen & Partner</b>
+
+          <h3>Understand the Need</h3>
+
+          <p>
+            Build relationships with volunteers and local
+            organizations so assistance can be directed
+            responsibly.
+          </p>
+        </article>
+
+        <article class="step">
+          <b>02 — Act With Care</b>
+
+          <h3>Deliver Practical Support</h3>
+
+          <p>
+            Coordinate aid, outreach, education support,
+            and health initiatives based on program needs.
+          </p>
+        </article>
+
+        <article class="step">
+          <b>03 — Review & Improve</b>
+
+          <h3>Measure What Matters</h3>
+
+          <p>
+            Track families supported, housing assistance,
+            repairs, student support, client feedback,
+            and annual program outcomes.
+          </p>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+
+  <section class="cta" id="get-involved">
+    <div class="container cta-inner">
+
+      <div>
+        <span class="kicker">Be Part of the Good</span>
+
+        <h2>There Is Room for Every Helping Hand.</h2>
+
+        <p>
+          Volunteer, build a community partnership,
+          or get in touch to learn more about
+          St. Philopater Hands.
+        </p>
+      </div>
+
+      <!-- Replace with official charity email -->
+
+      <a class="btn btn-red"
+        href="mailto:contact@philopaterhands.com">
+        Contact the Charity →
+      </a>
+
+    </div>
+  </section>
+
+</main>
+
+<!-- FOOTER -->
+
+<footer>
+  <div class="container">
+
+    <div class="footer-inner">
+
+      <div>
+        <strong>St. Philopater Hands</strong>
+        <p>Hope • Shelter • Education</p>
+      </div>
+
+      <div class="footer-links">
+        <a href="#about">About</a>
+        <a href="#programs">Our Work</a>
+        <a href="#home">Back to Top ↑</a>
+      </div>
+
+    </div>
+
+    <p>
+      © <span id="year"></span> St. Philopater Hands.
+      All rights reserved.
+    </p>
+
+  </div>
+</footer>
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+  // Mobile navigation
+
+  const toggle = document.querySelector('.menu-toggle');
+  const nav = document.querySelector('nav');
+
+  toggle.addEventListener('click', () => {
+
+    const isOpen = nav.classList.toggle('open');
+
+    toggle.setAttribute(
+      'aria-expanded',
+      String(isOpen)
+    );
+
+    toggle.textContent = isOpen ? '✕' : '☰';
+
+  });
+
+  nav.querySelectorAll('a').forEach(link => {
+
+    link.addEventListener('click', () => {
+
+      nav.classList.remove('open');
+
+      toggle.setAttribute(
+        'aria-expanded',
+        'false'
+      );
+
+      toggle.textContent = '☰';
+
+    });
+
+  });
+
+  // Automatic copyright year
+
+  document.getElementById('year').textContent =
+    new Date().getFullYear();
+
+  // Active navigation section
+
+  const sections = document.querySelectorAll(
+    'main section[id]'
+  );
+
+  const links = document.querySelectorAll(
+    'nav a[href^="#"]'
+  );
+
+  const observer = new IntersectionObserver(entries => {
+
+    entries.forEach(entry => {
+
+      if (entry.isIntersecting) {
+
+        links.forEach(link => {
+
+          link.classList.toggle(
+            'active',
+            link.getAttribute('href') ===
+            '#' + entry.target.id
+          );
+
+        });
+
+      }
+
+    });
+
+  }, {
+    rootMargin: '-30% 0px -60% 0px'
+  });
+
+  sections.forEach(section => {
+    observer.observe(section);
+  });
+
+</script>
+
+</body>
+</html>
